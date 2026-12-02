@@ -1,0 +1,25 @@
+# Archivos compilados y generados por Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+
+# Archivos específicos de Eclipse (configuración local)
+.settings/
+.project
+.classpath
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+
+# Archivos del sistema operativo (Windows / Mac)
+Thumbs.db
+desktop.ini
+.DS_Store
