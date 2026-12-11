@@ -27,7 +27,7 @@
 	
 		<div class="crear-cuenta">
 			<p>Nuevo cliente? <a href="registro.jsp">Crear cuenta</a></p>
-            <p><a href="password.jsp">¿Olvidaste tu contraseña?</a></p>
+            <p><a href="#">¿Olvidaste tu contraseña?</a></p>
 		</div>
 
 	</div>
