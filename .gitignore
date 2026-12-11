@@ -1,1 +1,8 @@
 /.project
+
+# Archivos específicos de Idea (configuración local)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/

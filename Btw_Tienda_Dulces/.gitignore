@@ -6,6 +6,13 @@ pom.xml.versionsBackup
 pom.xml.next
 release.properties
 
+# Archivos específicos de Idea (configuración local)
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
 # Archivos específicos de Eclipse (configuración local)
 .settings/
 .project
