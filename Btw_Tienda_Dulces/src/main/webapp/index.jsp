@@ -8,5 +8,6 @@
 </head>
 <body>
 	<h1>HOLA !</h1>
+	<a href="vista/panelAdmin.jsp">Enlace para abrir otra ventana</a>
 </body>
 </html>
