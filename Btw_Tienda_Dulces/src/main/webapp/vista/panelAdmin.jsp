@@ -12,8 +12,12 @@
   </head>
   <body>
   <!-- form para pedir  -->
-    <label for=""></label>
-    <input />
+    <form action="">
+      <label for=""></label>
+
+      <input />
+    </form>
+
 
   </body>
 </html>
