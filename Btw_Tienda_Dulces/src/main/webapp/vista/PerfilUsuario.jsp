@@ -1,3 +1,4 @@
+<%@page import="modelo.Usuario"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
@@ -52,11 +53,12 @@
 		<section class="card">
 			<h1>Mi perfil</h1>
 			<%
-			String nombre = ""; // Del servlet
-			String email = ""; // Del servlet
+			Usuario usuario = (modelo.Usuario) request.getAttribute("usuario");
+			String nombre = (usuario != null && usuario.getNombre() != null) ? usuario.getNombre() : "usuario";
+			String email = (usuario != null && usuario.getEmail() != null) ? usuario.getEmail() : "example.btw@bitetheway.com";
 			%>
 			<div class="saludo">
-				<h3>Hola, <%= nombre %>></h3>
+				<h3>Hola, <%= nombre %></h3>
 				<p><%= email %>></p>
 			</div>
 
