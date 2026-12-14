@@ -41,9 +41,8 @@ public class Pedido {
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetallePedidoTienda> detalles;
 
-	public Pedido(Integer id, Usuario usuario, Direccion direccionEnvio, LocalDateTime fecha, Double total,
-			String estado, String metodoPago, String estadoPago, LocalDateTime fechaPago, String observaciones) {
-		super();
+	public Pedido(Integer id, Usuario usuario, LocalDateTime fecha, Double total, String estado, String metodoPago,
+			String estadoPago, LocalDateTime fechaPago, String observaciones, List<DetallePedidoTienda> detalles) {
 		this.id = id;
 		this.usuario = usuario;
 		this.fecha = fecha;
@@ -53,12 +52,10 @@ public class Pedido {
 		this.estadoPago = estadoPago;
 		this.fechaPago = fechaPago;
 		this.observaciones = observaciones;
+		this.detalles = detalles;
 	}
 
-	public Pedido() {
-		super();
-
-	}
+	public Pedido() {	}
 
 	public Integer getId() {
 		return id;
@@ -132,11 +129,19 @@ public class Pedido {
 		this.observaciones = observaciones;
 	}
 
+	public List<DetallePedidoTienda> getDetalles() {
+		return detalles;
+	}
+
+	public void setDetalles(List<DetallePedidoTienda> detalles) {
+		this.detalles = detalles;
+	}
+
 	@Override
 	public String toString() {
-		return "Pedido [id=" + id + ", fecha=" + fecha + ", total=" + total + ", estado=" + estado + ", metodoPago="
-				+ metodoPago + ", estadoPago=" + estadoPago + ", fechaPago=" + fechaPago + ", observaciones="
-				+ observaciones + "]";
+		return "Pedido [id=" + id + ", fecha=" + fecha + ", total=" + total + ", estado=" + estado
+				+ ", metodoPago=" + metodoPago + ", estadoPago=" + estadoPago + ", fechaPago=" + fechaPago
+				+ ", observaciones=" + observaciones + "]";
 	}
 
 }

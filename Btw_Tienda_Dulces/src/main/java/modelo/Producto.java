@@ -7,7 +7,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "producto")
 public class Producto {
-
 	 @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_producto")
@@ -40,7 +39,7 @@ public class Producto {
     private Categoria categoria;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_provedor")
+    @JoinColumn(name = "id_proveedor")
     private Proveedor proveedor;
 
     @ManyToMany
@@ -58,8 +57,9 @@ public class Producto {
     private List<DetallePedidoProveedor> detallesProveedor;
 
 	public Producto(Integer id, String nombre, String descripcion, Double precioUnitario, Integer stock,
-			String alergenos, Boolean activo, Pais pais, Categoria categoria, Proveedor proveedor) {
-		super();
+			String alergenos, Boolean activo, Pais pais, Categoria categoria, Proveedor proveedor,
+			List<Etiqueta> etiquetas, List<DetallePedidoTienda> detallesTienda,
+			List<DetallePedidoProveedor> detallesProveedor) {
 		this.id = id;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
@@ -70,12 +70,12 @@ public class Producto {
 		this.pais = pais;
 		this.categoria = categoria;
 		this.proveedor = proveedor;
+		this.etiquetas = etiquetas;
+		this.detallesTienda = detallesTienda;
+		this.detallesProveedor = detallesProveedor;
 	}
 
-	public Producto() {
-		super();
-
-	}
+	public Producto() {	}
 
 	public Integer getId() {
 		return id;
@@ -157,11 +157,34 @@ public class Producto {
 		this.proveedor = proveedor;
 	}
 
+	public List<Etiqueta> getEtiquetas() {
+		return etiquetas;
+	}
+
+	public void setEtiquetas(List<Etiqueta> etiquetas) {
+		this.etiquetas = etiquetas;
+	}
+
+	public List<DetallePedidoTienda> getDetallesTienda() {
+		return detallesTienda;
+	}
+
+	public void setDetallesTienda(List<DetallePedidoTienda> detallesTienda) {
+		this.detallesTienda = detallesTienda;
+	}
+
+	public List<DetallePedidoProveedor> getDetallesProveedor() {
+		return detallesProveedor;
+	}
+
+	public void setDetallesProveedor(List<DetallePedidoProveedor> detallesProveedor) {
+		this.detallesProveedor = detallesProveedor;
+	}
+
 	@Override
 	public String toString() {
 		return "Producto [id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", precioUnitario="
-				+ precioUnitario + ", stock=" + stock + ", alergenos=" + alergenos + ", activo=" + activo + ", pais="
-				+ pais + ", categoria=" + categoria + ", proveedor=" + proveedor + "]";
+				+ precioUnitario + ", stock=" + stock + ", alergenos=" + alergenos + ", activo=" + activo + "]";
 	}
 
 }

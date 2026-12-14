@@ -32,7 +32,6 @@ public class DetallePedidoTienda {
 	private Double precioUnitario;
 
 	public DetallePedidoTienda(Integer id, Pedido pedido, Producto producto, Integer cantidad, Double precioUnitario) {
-		super();
 		this.id = id;
 		this.pedido = pedido;
 		this.producto = producto;
@@ -40,10 +39,7 @@ public class DetallePedidoTienda {
 		this.precioUnitario = precioUnitario;
 	}
 
-	public DetallePedidoTienda() {
-		super();
-
-	}
+	public DetallePedidoTienda() {	}
 
 	public Integer getId() {
 		return id;
