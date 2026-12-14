@@ -4,10 +4,10 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Bite the world!</title>
 </head>
 <body>
 	<h1>HOLA !</h1>
-	<a href="vista/panelAdmin.jsp">Enlace para abrir otra ventana</a>
+	<a href="vista/PerfilUsuario.jsp">Enlace para probar perfil usuario</a>
 </body>
 </html>
