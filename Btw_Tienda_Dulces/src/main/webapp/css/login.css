@@ -1,1 +1,12 @@
-/* Estilos de la pantalla de login */
+.login {
+    border: 1px solid;
+    border-color: black;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.login h1 {
+text-align: center;
+}

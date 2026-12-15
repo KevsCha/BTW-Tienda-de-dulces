@@ -1,1 +1,12 @@
-/* Estilos de la pantalla de registro */
+.crear-cuenta {
+    border: 1px solid;
+    border-color: black;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 600px;
+    margin: 40px auto;
+}
+
+.crear-cuenta h1 {
+text-align: center;
+}
