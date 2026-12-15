@@ -28,14 +28,20 @@ public class Pais {
 	@OneToMany(mappedBy = "pais")
 	private List<Direccion> direcciones;
 
-	public Pais(Integer id, String nombre, String codigo) {
+	
+
+	public Pais(Integer id, String nombre, List<Usuario> usuarios, List<Proveedor> proveedores,
+			List<Producto> productos, List<Direccion> direcciones) {
+		super();
 		this.id = id;
 		this.nombre = nombre;
+		this.usuarios = usuarios;
+		this.proveedores = proveedores;
+		this.productos = productos;
+		this.direcciones = direcciones;
 	}
 
-	public Pais() {
-
-	}
+	public Pais() {	}
 
 	public Integer getId() {
 		return id;
@@ -51,6 +57,38 @@ public class Pais {
 
 	public void setNombre(String nombre) {
 		this.nombre = nombre;
+	}
+
+	public List<Usuario> getUsuarios() {
+		return usuarios;
+	}
+
+	public void setUsuarios(List<Usuario> usuarios) {
+		this.usuarios = usuarios;
+	}
+
+	public List<Proveedor> getProveedores() {
+		return proveedores;
+	}
+
+	public void setProveedores(List<Proveedor> proveedores) {
+		this.proveedores = proveedores;
+	}
+
+	public List<Producto> getProductos() {
+		return productos;
+	}
+
+	public void setProductos(List<Producto> productos) {
+		this.productos = productos;
+	}
+
+	public List<Direccion> getDirecciones() {
+		return direcciones;
+	}
+
+	public void setDirecciones(List<Direccion> direcciones) {
+		this.direcciones = direcciones;
 	}
 
 	@Override

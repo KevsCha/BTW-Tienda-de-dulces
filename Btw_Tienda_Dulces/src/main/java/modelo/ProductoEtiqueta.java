@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "producto_etiqueta")
 public class ProductoEtiqueta {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id_producto_etiqueta")
@@ -19,15 +18,13 @@ public class ProductoEtiqueta {
 	@JoinColumn(name = "id_etiqueta")
 	private Etiqueta etiqueta;
 
-	public ProductoEtiqueta(Producto producto, Etiqueta etiqueta) {
-		super();
+	public ProductoEtiqueta(Integer id, Producto producto, Etiqueta etiqueta) {
+		this.id = id;
 		this.producto = producto;
 		this.etiqueta = etiqueta;
 	}
 
-	public ProductoEtiqueta() {
-		super();
-	}
+	public ProductoEtiqueta() {	}
 
 	public Producto getProducto() {
 		return producto;
@@ -45,4 +42,17 @@ public class ProductoEtiqueta {
 		this.etiqueta = etiqueta;
 	}
 
+	public Integer getId() {
+		return id;
+	}
+
+	public void setId(Integer id) {
+		this.id = id;
+	}
+	
+	@Override
+	public String toString() {
+		return "ProductoEtiqueta [id=" + id + "]";
+	}
+	
 }

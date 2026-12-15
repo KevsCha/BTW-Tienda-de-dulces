@@ -5,12 +5,11 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "provedor")
+@Table(name = "proveedor")
 public class Proveedor {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id_provedor")
+	@Column(name = "id_proveedor")
 	private Integer id;
 
 	@Column(name = "nombre", nullable = false, length = 100)
@@ -32,18 +31,33 @@ public class Proveedor {
 	@OneToMany(mappedBy = "proveedor")
 	private List<DetallePedidoProveedor> detallesPedidoProveedor;
 
-	public Proveedor(Integer id, String nombre, String codPostal, String descripcion, Pais pais) {
-		super();
+	public Proveedor(Integer id, String nombre, String codPostal, String descripcion, Pais pais,
+			List<Producto> productos, List<DetallePedidoProveedor> detallesPedidoProveedor) {
 		this.id = id;
 		this.nombre = nombre;
 		this.codPostal = codPostal;
 		this.descripcion = descripcion;
 		this.pais = pais;
+		this.productos = productos;
+		this.detallesPedidoProveedor = detallesPedidoProveedor;
 	}
 
-	public Proveedor() {
-		super();
+	public Proveedor() {	}
 
+	public List<Producto> getProductos() {
+		return productos;
+	}
+
+	public void setProductos(List<Producto> productos) {
+		this.productos = productos;
+	}
+
+	public List<DetallePedidoProveedor> getDetallesPedidoProveedor() {
+		return detallesPedidoProveedor;
+	}
+
+	public void setDetallesPedidoProveedor(List<DetallePedidoProveedor> detallesPedidoProveedor) {
+		this.detallesPedidoProveedor = detallesPedidoProveedor;
 	}
 
 	public Integer getId() {
@@ -89,7 +103,7 @@ public class Proveedor {
 	@Override
 	public String toString() {
 		return "Proveedor [id=" + id + ", nombre=" + nombre + ", codPostal=" + codPostal + ", descripcion="
-				+ descripcion + ", pais=" + pais + "]";
+				+ descripcion + "]";
 	}
 
 }

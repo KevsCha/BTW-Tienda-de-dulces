@@ -28,7 +28,6 @@ public class Direccion {
 	private Pais pais;
 
 	public Direccion(Integer id, String calle, String ciudad, String codPostal, String provincia, Pais pais) {
-		super();
 		this.id = id;
 		this.calle = calle;
 		this.ciudad = ciudad;
@@ -37,10 +36,7 @@ public class Direccion {
 		this.pais = pais;
 	}
 
-	public Direccion() {
-		super();
-
-	}
+	public Direccion() {	}
 
 	public Integer getId() {
 		return id;
@@ -93,7 +89,7 @@ public class Direccion {
 	@Override
 	public String toString() {
 		return "Direccion [id=" + id + ", calle=" + calle + ", ciudad=" + ciudad + ", codPostal=" + codPostal
-				+ ", provincia=" + provincia + ", pais=" + pais + "]";
+				+ ", provincia=" + provincia + "]";
 	}
 
 }

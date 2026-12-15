@@ -8,7 +8,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "usuario")
 public class Usuario {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id_usuario")
@@ -44,8 +43,7 @@ public class Usuario {
 	private List<Pedido> pedidos;
 
 	public Usuario(Integer id, String nombre, String apellidos, String email, String password, String rol,
-			LocalDateTime fechaRegistro, Direccion direccion, DatosBancarios datosBancarios) {
-		super();
+			LocalDateTime fechaRegistro, Pais pais, DatosBancarios datosBancarios, List<Pedido> pedidos) {
 		this.id = id;
 		this.nombre = nombre;
 		this.apellidos = apellidos;
@@ -53,12 +51,12 @@ public class Usuario {
 		this.password = password;
 		this.rol = rol;
 		this.fechaRegistro = fechaRegistro;
+		this.pais = pais;
 		this.datosBancarios = datosBancarios;
+		this.pedidos = pedidos;
 	}
 
-	public Usuario() {
-		super();
-	}
+	public Usuario() {	}
 
 	public Integer getId() {
 		return id;
@@ -124,10 +122,26 @@ public class Usuario {
 		this.datosBancarios = datosBancarios;
 	}
 
+	public Pais getPais() {
+		return pais;
+	}
+
+	public void setPais(Pais pais) {
+		this.pais = pais;
+	}
+
+	public List<Pedido> getPedidos() {
+		return pedidos;
+	}
+
+	public void setPedidos(List<Pedido> pedidos) {
+		this.pedidos = pedidos;
+	}
+
 	@Override
 	public String toString() {
-		return "Usuario [id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", email=" + email + ", rol="
-				+ rol + ", fechaRegistro=" + fechaRegistro + "]";
+		return "Usuario [id=" + id + ", nombre=" + nombre + ", apellidos=" + apellidos + ", email=" + email
+				+ ", rol=" + rol + ", fechaRegistro=" + fechaRegistro + "]";
 	}
 
 }

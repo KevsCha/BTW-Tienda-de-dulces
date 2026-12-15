@@ -1,0 +1,280 @@
+/* Reset y base */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	background-color: #ffffff;
+	color: #1c1c1c;
+	line-height: 1.5;
+}
+
+/* Cabecera */
+header {
+	background-color: #1c1c1c;
+	color: #f5f5f3;
+	padding: 16px 40px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.superior {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+/* Logo */
+.superior > div:first-child p {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: -0.5px;
+	color: #ffffff;
+	white-space: nowrap;
+}
+
+/* Barra de búsqueda tipo píldora */
+
+.filtrado {
+	flex: 1;
+	max-width: 720px;
+	background-color: #363636;
+	border-radius: 999px;
+	display: flex;
+	align-items: center;
+	padding: 5px 6px 5px 18px;
+	gap: 12px;
+}
+
+.filtrado > div:first-child {
+	border-right: 1px solid #555555;
+	padding-right: 14px;
+	font-size: 0.85rem;
+	color: #f5f5f3;
+	white-space: nowrap;
+}
+
+.filtrado > p {
+	flex: 1;
+	font-size: 0.88rem;
+	color: #b5b5b5;
+}
+
+.filtrado img {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background-color: #ffffff;
+	object-fit: contain;
+	flex-shrink: 0;
+}
+
+.filtrado select {
+	background-color: transparent;
+	border: none;
+	color: #f5f5f3;
+	font-size: 0.85rem;
+	outline: none;
+	cursor: pointer;
+}
+
+.filtrado select option {
+	background-color: #242424;
+	color: #f5f5f3;
+}
+
+/* Mi cuenta y carrito */
+.miCuenta {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: #ffffff;
+	white-space: nowrap;
+	cursor: pointer;
+}
+
+.miCuenta img {
+	width: 22px;
+	height: 22px;
+	object-fit: contain;
+}
+
+.superior > div:last-child img {
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background-color: #ffffff;
+	object-fit: contain;
+	cursor: pointer;
+	display: block;
+}
+
+/* Navegación inferior */
+.inferior {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 44px;
+	padding-top: 2px;
+	font-size: 0.85rem;
+	color: #e5e5e2;
+	flex-wrap: wrap;
+}
+
+.inferior p {
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+}
+
+.inferior p:hover {
+	opacity: 0.75;
+}
+
+/* Contenedor principal */
+main {
+	display: flex;
+	justify-content: center;
+	padding: 44px 20px 64px;
+}
+
+/* Tarjeta principal */
+main > .card {
+	width: 100%;
+	max-width: 780px;
+	background-color: #ffffff;
+	border: 1px solid #c8c8c8;
+	border-radius: 18px;
+	padding: 44px 48px;
+}
+
+main > .card > h1 {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 2.3rem;
+	font-weight: 700;
+	text-align: center;
+	color: #181818;
+	margin-bottom: 26px;
+}
+
+/* Saludo */
+.saludo {
+	margin-bottom: 26px;
+}
+
+.saludo h3 {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.55rem;
+	font-weight: 700;
+	color: #181818;
+	margin-bottom: 4px;
+}
+
+.saludo p {
+	font-size: 0.95rem;
+	color: #666666;
+}
+
+/* Grid de subtarjetas */
+.datosPerfil {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 24px;
+	margin-bottom: 28px;
+}
+
+.subcard {
+	background-color: #f4f3f1;
+	border: 1px solid #e2e0dc;
+	border-radius: 14px;
+	padding: 26px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+.subcard h4 {
+	font-family: Georgia, "Times New Roman", serif;
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: #181818;
+	margin-bottom: 10px;
+}
+
+.subcard p {
+	font-size: 0.95rem;
+	color: #555555;
+	margin-bottom: 22px;
+}
+
+/* Botones */
+.boton_secundario {
+	display: inline-block;
+	background-color: #1f1f1f;
+	color: #ffffff;
+	text-decoration: none;
+	font-size: 0.9rem;
+	font-weight: 600;
+	padding: 11px 24px;
+	border-radius: 999px;
+	transition: background-color 0.2s ease;
+}
+
+.boton_secundario:hover {
+	background-color: #383838;
+}
+
+/* Botón cerrar sesión (el enlace .card directo dentro de main > .card) */
+main > .card > a.card {
+	display: inline-block;
+	background-color: #ffffff;
+	color: #181818;
+	border: 1px solid #8c8c8c;
+	border-radius: 999px;
+	padding: 10px 26px;
+	text-decoration: none;
+	font-size: 0.9rem;
+	font-weight: 600;
+	transition: background-color 0.2s ease;
+}
+
+main > .card > a.card:hover {
+	background-color: #f5f5f5;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	header {
+		padding: 14px 18px;
+	}
+
+	.superior {
+		flex-wrap: wrap;
+	}
+
+	.filtrado {
+		order: 3;
+		max-width: 100%;
+		flex-basis: 100%;
+	}
+
+	.inferior {
+		gap: 16px;
+	}
+
+	main > .card {
+		padding: 28px 22px;
+	}
+
+	.datosPerfil {
+		grid-template-columns: 1fr;
+	}
+}

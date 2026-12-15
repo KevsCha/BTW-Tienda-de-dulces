@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "datos_bancarios")
 public class DatosBancarios {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id_datos_bancarios")
@@ -22,17 +21,13 @@ public class DatosBancarios {
 	private String banco;
 
 	public DatosBancarios(Integer id, Usuario usuario, String cuentaCorriente, String banco) {
-		super();
 		this.id = id;
 		this.usuario = usuario;
 		this.cuentaCorriente = cuentaCorriente;
 		this.banco = banco;
 	}
 
-	public DatosBancarios() {
-		super();
-
-	}
+	public DatosBancarios() {	}
 
 	public Integer getId() {
 		return id;

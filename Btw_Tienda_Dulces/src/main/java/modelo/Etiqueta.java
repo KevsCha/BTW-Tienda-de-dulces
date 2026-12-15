@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "etiqueta")
 public class Etiqueta {
-
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "id_etiqueta")
@@ -18,16 +17,12 @@ public class Etiqueta {
 	private String descripcion;
 
 	public Etiqueta(Integer id, String nombre, String descripcion) {
-		super();
 		this.id = id;
 		this.nombre = nombre;
 		this.descripcion = descripcion;
 	}
 
-	public Etiqueta() {
-		super();
-
-	}
+	public Etiqueta() {	}
 
 	public Integer getId() {
 		return id;

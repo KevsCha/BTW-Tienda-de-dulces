@@ -1,11 +1,11 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
+<%@page import="modelo.Usuario"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>Bite the world!</title>
-<link rel="../css/perfilUsuario.css" href="styles.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/PerfilUsuario.css">
 </head>
 <body>
 	<header>
@@ -16,20 +16,26 @@
 			<div class="filtrado">
 				<div>
 					<!-- Categorías + desplegable -->
+					<select name="categoria" aria-label="Categorías">
+						<option value="">Categorías</option>
+						<option value="snacks">Snacks</option>
+						<option value="bebidas">Bebidas</option>
+						<option value="dulces">Dulces</option>
+					</select>
 				</div>
 
 				<p>¿Qué estás buscando?</p>
 
-				<img href="#" alt="Lupa"></img>
+				<img src="${pageContext.request.contextPath}/img/lupa.png" alt="Lupa"></img>
 			</div>
 
 			<div class="miCuenta">
-				<img href="#" alt="Usuario"></img>
+				<img src="${pageContext.request.contextPath}/img/usuario.png" alt="Usuario"></img>
 				<p>Mi cuenta</p>
 			</div>
 
 			<div>
-				<img href="#" alt="Carrito"></img>
+				<img src="${pageContext.request.contextPath}/img/carrito.png" alt="Carrito"></img>
 			</div>
 		</div>
 		<div class="inferior">
@@ -46,9 +52,14 @@
 	<main>
 		<section class="card">
 			<h1>Mi perfil</h1>
+			<%
+			Usuario usuario = (modelo.Usuario) request.getAttribute("usuario");
+			String nombre = (usuario != null && usuario.getNombre() != null) ? usuario.getNombre() : "usuario";
+			String email = (usuario != null && usuario.getEmail() != null) ? usuario.getEmail() : "example.btw@bitetheway.com";
+			%>
 			<div class="saludo">
-				<h3>Hola, ññññ</h3>
-				<p>ññññ</p>
+				<h3>Hola, <%= nombre %></h3>
+				<p><%= email %>></p>
 			</div>
 
 			<div class="datosPerfil">
