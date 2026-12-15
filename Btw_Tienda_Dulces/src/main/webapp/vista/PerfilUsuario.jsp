@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Bite the world!</title>
-<link rel="stylesheet" href="${pageContext.request.contextPath}/css/PerfilUsuario.css">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/css/detalleCuenta.css">
 </head>
 <body>
 	<header>
