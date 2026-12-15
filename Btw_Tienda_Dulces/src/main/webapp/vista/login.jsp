@@ -11,7 +11,7 @@
 	<!-- aquí irá el header -->
 	<div class = "login">
 		<h1>Login</h1>
-	 <form action="login" method="post">
+	 <form action="${pageContext.request.contextPath}" method="post">
 		<div class = "email">
 			<label for="email">Email</label>
 			<input type="email" id ="email" name = "email" required>
@@ -25,7 +25,7 @@
 	</form>
 	
 		<div class="crear-cuenta">
-			<p>Nuevo cliente? <a href="registro.jsp">Crear cuenta</a></p>
+			<a href="${pageContext.request.contextPath}/vista/registro.jsp">Crear cuenta</a></p>
             <p><a href="#">¿Olvidaste tu contraseña?</a></p>
 		</div>
 	</div>
