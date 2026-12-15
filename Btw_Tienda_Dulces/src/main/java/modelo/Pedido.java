@@ -1,5 +1,6 @@
 package modelo;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import jakarta.persistence.*;
@@ -20,8 +21,8 @@ public class Pedido {
     @Column(name = "fecha", nullable = false)
     private LocalDateTime fecha;
 
-    @Column(name = "total", nullable = false, precision = 10, scale = 2)
-    private Double total;
+	@Column(name = "total", nullable = false, precision = 10, scale = 2)
+	private BigDecimal total;
 
     @Column(name = "estado", nullable = false, length = 40)
     private String estado;
@@ -41,7 +42,7 @@ public class Pedido {
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetallePedidoTienda> detalles;
 
-	public Pedido(Integer id, Usuario usuario, Direccion direccionEnvio, LocalDateTime fecha, Double total,
+	public Pedido(Integer id, Usuario usuario, Direccion direccionEnvio, LocalDateTime fecha, BigDecimal total,
 			String estado, String metodoPago, String estadoPago, LocalDateTime fechaPago, String observaciones) {
 		super();
 		this.id = id;
@@ -84,11 +85,11 @@ public class Pedido {
 		this.fecha = fecha;
 	}
 
-	public Double getTotal() {
+	public BigDecimal getTotal() {
 		return total;
 	}
 
-	public void setTotal(Double total) {
+	public void setTotal(BigDecimal total) {
 		this.total = total;
 	}
 

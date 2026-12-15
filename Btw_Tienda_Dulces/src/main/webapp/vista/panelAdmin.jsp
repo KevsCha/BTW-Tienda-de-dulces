@@ -65,7 +65,7 @@
         <button type="reset">Limpiar</button>
       </div>
     </form>
-  <!-- form para eliminar datos DELETE -->
+  <!-- form para eliminar datos MOSTRAR -->
     <form id="formMostrarUsuarios" action="${pageContext.request.contextPath}/panelAdmin" method="post">
       <input type="hidden" name="accion" value="mostrarTodosUsuarios" />
 
@@ -74,7 +74,7 @@
       </div>
     </form>
   <!-- form para subir datos UPDATE -->
-  <!-- form para subir datos ALTA -->
+  <!-- form para subir datos DELETE -->
 
   </body>
 </html>

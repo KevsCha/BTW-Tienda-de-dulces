@@ -1,5 +1,6 @@
 package modelo;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -19,8 +20,8 @@ public class Producto {
     @Column(name = "descripcion")
     private String descripcion;
 
-    @Column(name = "precio_unitario")
-    private Double precioUnitario;
+	@Column(name = "precio_unitario", precision = 10, scale = 2, nullable = false)
+	private BigDecimal precioUnitario;
 
     @Column(name = "stock")
     private Integer stock;
@@ -57,7 +58,7 @@ public class Producto {
     @OneToMany(mappedBy = "producto")
     private List<DetallePedidoProveedor> detallesProveedor;
 
-	public Producto(Integer id, String nombre, String descripcion, Double precioUnitario, Integer stock,
+	public Producto(Integer id, String nombre, String descripcion, BigDecimal precioUnitario, Integer stock,
 			String alergenos, Boolean activo, Pais pais, Categoria categoria, Proveedor proveedor) {
 		super();
 		this.id = id;
@@ -101,11 +102,11 @@ public class Producto {
 		this.descripcion = descripcion;
 	}
 
-	public Double getPrecioUnitario() {
+	public BigDecimal getPrecioUnitario() {
 		return precioUnitario;
 	}
 
-	public void setPrecioUnitario(Double precioUnitario) {
+	public void setPrecioUnitario(BigDecimal precioUnitario) {
 		this.precioUnitario = precioUnitario;
 	}
 

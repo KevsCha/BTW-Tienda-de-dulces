@@ -2,8 +2,8 @@ package modelo;
 
 import jakarta.persistence.*;
 
-@Entity
-@Table(name = "producto_etiqueta")
+//@Entity
+//@Table(name = "producto_etiqueta")
 public class ProductoEtiqueta {
 
 	@Id

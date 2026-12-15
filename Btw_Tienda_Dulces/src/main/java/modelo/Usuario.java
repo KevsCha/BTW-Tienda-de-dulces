@@ -122,7 +122,7 @@ public class Usuario {
 
 	public void setDatosBancarios(DatosBancarios datosBancarios) {
 		this.datosBancarios = datosBancarios;
-	}
+		}
 
 	@Override
 	public String toString() {

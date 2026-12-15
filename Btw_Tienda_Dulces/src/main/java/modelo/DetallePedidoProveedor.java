@@ -1,5 +1,6 @@
 package modelo;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
@@ -28,15 +29,16 @@ public class DetallePedidoProveedor {
 	@JoinColumn(name = "id_provedor")
 	private Proveedor proveedor;
 
+	@Column(name = "cantidad", nullable = false)
 	private Integer cantidad;
 
-	@Column(name = "precio_unitario")
-	private Double precioUnitario;
+	@Column(name = "precio_unitario", nullable = false, precision = 10, scale = 2)
+	private BigDecimal precioUnitario;
 
 	private LocalDateTime fecha;
 
 	public DetallePedidoProveedor(Integer id, Producto producto, Proveedor proveedor, Integer cantidad,
-			Double precioUnitario, LocalDateTime fecha) {
+			BigDecimal precioUnitario, LocalDateTime fecha) {
 		super();
 		this.id = id;
 		this.producto = producto;
@@ -91,11 +93,11 @@ public class DetallePedidoProveedor {
 		this.fecha = fecha;
 	}
 
-	public Double getPrecioUnitario() {
+	public BigDecimal getPrecioUnitario() {
 		return precioUnitario;
 	}
 
-	public void setPrecioUnitario(Double precioUnitario) {
+	public void setPrecioUnitario(BigDecimal precioUnitario) {
 		this.precioUnitario = precioUnitario;
 	}
 
