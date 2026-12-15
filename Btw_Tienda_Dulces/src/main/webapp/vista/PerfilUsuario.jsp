@@ -59,7 +59,7 @@
 			%>
 			<div class="saludo">
 				<h3>Hola, <%= nombre %></h3>
-				<p><%= email %>></p>
+				<p><%= email %></p>
 			</div>
 
 			<div class="datosPerfil">
