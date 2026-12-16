@@ -1,9 +1,6 @@
 package utils;
 
-import modelo.Pais;
-import modelo.Producto;
-import modelo.Proveedor;
-import modelo.Usuario;
+import modelo.*;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -19,8 +16,15 @@ public class HibernateUtil {
                     .configure("hibernate.cfg.xml")
                     .addAnnotatedClass(Producto.class)
                     .addAnnotatedClass(Usuario.class)
-                    .addAnnotatedClass(Proveedor.class)
                     .addAnnotatedClass(Pais.class)
+                    .addAnnotatedClass(Categoria.class)
+                    .addAnnotatedClass(Proveedor.class)
+                    .addAnnotatedClass(Etiqueta.class)
+                    .addAnnotatedClass(DetallePedidoProveedor.class)
+                    .addAnnotatedClass(DetallePedidoTienda.class)
+                    .addAnnotatedClass(Pedido.class)
+                    .addAnnotatedClass(DatosBancarios.class)
+                    .addAnnotatedClass(Direccion.class)
                     .buildSessionFactory();
         } catch (Throwable ex) {
             throw new ExceptionInInitializerError("Error inicializando SessionFactory: " + ex);
