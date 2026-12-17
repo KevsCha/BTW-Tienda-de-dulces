@@ -24,7 +24,7 @@ public class PanelAdminServlet extends HttpServlet {
     public void processRequest(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
 
-        String btnPeticion = request.getParameter("accion");
+        String btnPeticion = request.getParameter("action");
         System.out.println(btnPeticion);
         //request.getRequestDispatcher("vista/panelAdmin.jsp").forward(request, response);
         if (btnPeticion.equals("mostrarTodosUsuarios")){
@@ -33,6 +33,7 @@ public class PanelAdminServlet extends HttpServlet {
             request.setAttribute("listaUsuarios", productos);
             request.getRequestDispatcher("/vista/panelAdmin.jsp").forward(request, response);
         }
+
 
     }
     @Override
