@@ -50,6 +50,7 @@ public class Usuario {
 		this.email = email;
 		this.password = password;
 		this.rol = rol;
+
 		this.fechaRegistro = fechaRegistro;
 		this.pais = pais;
 		this.datosBancarios = datosBancarios;
@@ -120,7 +121,7 @@ public class Usuario {
 
 	public void setDatosBancarios(DatosBancarios datosBancarios) {
 		this.datosBancarios = datosBancarios;
-	}
+		}
 
 	public Pais getPais() {
 		return pais;
