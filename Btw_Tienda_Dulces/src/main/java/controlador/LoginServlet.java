@@ -24,6 +24,12 @@ public class LoginServlet extends HttpServlet {
 		String email = req.getParameter("email");
 		String password = req.getParameter("password");
 
+		if (email == null || email.trim().isEmpty() || password == null || password.trim().isEmpty()) {
+			req.setAttribute("error", "El email o la contraseña no son correctos.");
+			req.getRequestDispatcher("/vista/login.jsp").forward(req, resp);
+			return;
+		}
+
 		req.getRequestDispatcher("/vista/login.jsp").forward(req, resp);
 	}
 
