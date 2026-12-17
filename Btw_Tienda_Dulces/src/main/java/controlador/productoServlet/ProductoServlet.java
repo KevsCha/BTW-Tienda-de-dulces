@@ -16,6 +16,7 @@ import modelo.Provedor;
 import utils.HibernateUtil;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.util.List;
 
 @WebServlet(name = "productoServlet", urlPatterns = {"/productoServlet"})
@@ -56,14 +57,56 @@ public class ProductoServlet extends HttpServlet {
             case "update":{
                 //Recibir un id para buscarlo
                 System.out.println("entre para actualizar");
+                //Datos que llegan desde el JSP xd
                 String idParam = request.getParameter("id");
+                String nombre = request.getParameter("nombre");
+                String precioUn = request.getParameter("precioUnitario");
+                String categoriaId = request.getParameter("categoriaId");
+                String paisId = request.getParameter("paisId");
+                String provedorId = request.getParameter("provedorId");
+                String stock = request.getParameter("stock");
+                String alergenos = request.getParameter("alergenos");
+                String imgURL = request.getParameter("imagenUrl");
+                String activo = request.getParameter("activo");
+                String descripcion = request.getParameter("descripcion");
 
                 //Aqui obtengo el id y puedo traer los dato s para mostrar en la vista de editar
+                //Manejar y convertir de String a sus respectivos datos
                 id = Integer.parseInt(idParam);
+                Integer stockInt = Integer.parseInt(stock);
+                BigDecimal p_unitarioB_D = new BigDecimal(precioUn);
+                boolean activo_bol = activo.equals("1");
+                Integer categoriaInt = Integer.parseInt(categoriaId);
+                Integer provedorInt = Integer.parseInt(provedorId);
+                Integer paisInt = Integer.parseInt(paisId);
+                Pais paisObj = new Pais();
+                paisObj.setId(paisInt);
+
+                Categoria categoriaObj = new Categoria();
+                categoriaObj.setId(categoriaInt);
+
+                Provedor provedorObj = new Provedor();
+                provedorObj.setId(provedorInt);
+
+
                 System.out.println("El id de usuario es: " + id);
+
                 //Armar el producto
-                Producto productoUpdate = productoDAO.getProductoById(id); //Procesar con los nuevos datos
-                //productoDAO.updateProducto(id, productoUpdate);
+                Producto productoNuevo = new Producto(id,
+                        nombre,
+                        descripcion,
+                        p_unitarioB_D,
+                        stockInt,
+                        alergenos,
+                        activo_bol,
+                        paisObj,
+                        categoriaObj,
+                        provedorObj
+                );
+
+                productoDAO.updateProducto(id, productoNuevo);
+                response.sendRedirect(request.getContextPath() + "/productoServlet?action=mostrar");
+                //request.getRequestDispatcher("/vista/mostraProductos.jsp").forward(request, response);
                 break;
             }
             case  "delete":{
