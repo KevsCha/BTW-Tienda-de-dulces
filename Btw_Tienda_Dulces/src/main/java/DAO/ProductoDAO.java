@@ -1,6 +1,9 @@
 package DAO;
 
+import modelo.Categoria;
+import modelo.Pais;
 import modelo.Producto;
+import modelo.Provedor;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -25,31 +28,65 @@ public class ProductoDAO {
             ).getResultList();
         }
     }
+
     //modificar, se abre una transaccion
-    public boolean updateProducto(Integer id, Producto producto){
+    public boolean updateProducto(Integer id, Producto producto) {
         Transaction tx = null;
-        try (Session session = sessionFactory.openSession()){
+        try (Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
 
             Producto existe = session.find(Producto.class, id);
-            if(existe == null){
+            if (existe == null) {
                 tx.rollback();
                 return false;
             }
+
             existe.setNombre(producto.getNombre());
             existe.setStock(producto.getStock());
             existe.setAlergenos(producto.getAlergenos());
             existe.setPrecioUnitario(producto.getPrecioUnitario());
             existe.setDescripcion(producto.getDescripcion());
             existe.setActivo(producto.getActivo());
-            existe.setCategoria(producto.getCategoria());
-            existe.setPais(producto.getPais());
-            existe.setProveedor(producto.getProveedor());
+
+            if (producto.getCategoria() != null && producto.getCategoria().getId() != null) {
+                Categoria categoriaBD = session.find(Categoria.class, producto.getCategoria().getId());
+                if (categoriaBD == null) {
+                    tx.rollback();
+                    return false;
+                }
+                existe.setCategoria(categoriaBD);
+            } else {
+                existe.setCategoria(null);
+            }
+
+            if (producto.getPais() != null && producto.getPais().getId() != null) {
+                Pais paisBD = session.find(Pais.class, producto.getPais().getId());
+                if (paisBD == null) {
+                    tx.rollback();
+                    return false;
+                }
+                existe.setPais(paisBD);
+            } else {
+                existe.setPais(null);
+            }
+
+            if (producto.getProvedor() != null && producto.getProvedor().getId() != null) {
+                Provedor provedorBD = session.find(Provedor.class, producto.getProvedor().getId());
+                if (provedorBD == null) {
+                    tx.rollback();
+                    return false;
+                }
+                existe.setProvedor(provedorBD);
+            } else {
+                existe.setProvedor(null);
+            }
 
             tx.commit();
             return true;
-        }catch (Exception e){
-            if (tx != null && tx.isActive()) tx.rollback();
+        } catch (Exception e) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
             throw e;
         }
     }
