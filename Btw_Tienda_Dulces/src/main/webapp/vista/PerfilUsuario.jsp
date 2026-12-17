@@ -53,9 +53,9 @@
 		<section class="card">
 			<h1>Mi perfil</h1>
 			<%
-			Usuario usuario = (modelo.Usuario) request.getAttribute("usuario");
-			String nombre = (usuario != null && usuario.getNombre() != null) ? usuario.getNombre() : "usuario";
-			String email = (usuario != null && usuario.getEmail() != null) ? usuario.getEmail() : "example.btw@bitetheway.com";
+				Usuario usuario = (modelo.Usuario) request.getAttribute("usuario");
+				String nombre = (usuario != null && usuario.getNombre() != null) ? usuario.getNombre() : "usuario";
+				String email = (usuario != null && usuario.getEmail() != null) ? usuario.getEmail() : "example.btw@bitetheway.com";
 			%>
 			<div class="saludo">
 				<h3>Hola, <%= nombre %></h3>
