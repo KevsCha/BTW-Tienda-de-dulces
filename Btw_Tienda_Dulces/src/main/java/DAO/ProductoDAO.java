@@ -87,7 +87,16 @@ public class ProductoDAO {
     //Conseguir un solo Producto buscandolo por su ID
     public Producto getProductoById(Integer idProducto){
         try (Session session = sessionFactory.openSession()){
-            return session.find(Producto.class, idProducto);
+            return session.createQuery(
+                            "SELECT p FROM Producto p " +
+                                    "LEFT JOIN FETCH p.categoria " +
+                                    "LEFT JOIN FETCH p.pais " +
+                                    "LEFT JOIN FETCH p.provedor " +
+                                    "WHERE p.id = :id",
+                            Producto.class
+                    )
+                    .setParameter("id", idProducto)
+                    .uniqueResult();
         }
     }
 }
