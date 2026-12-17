@@ -20,7 +20,7 @@ public class Pais {
 	private List<Usuario> usuarios;
 
 	@OneToMany(mappedBy = "pais")
-	private List<Proveedor> proveedores;
+	private List<Provedor> proveedores;
 
 	@OneToMany(mappedBy = "pais")
 	private List<Producto> productos;
@@ -30,7 +30,7 @@ public class Pais {
 
 	
 
-	public Pais(Integer id, String nombre, List<Usuario> usuarios, List<Proveedor> proveedores,
+	public Pais(Integer id, String nombre, List<Usuario> usuarios, List<Provedor> proveedores,
 			List<Producto> productos, List<Direccion> direcciones) {
 		super();
 		this.id = id;
@@ -67,11 +67,11 @@ public class Pais {
 		this.usuarios = usuarios;
 	}
 
-	public List<Proveedor> getProveedores() {
+	public List<Provedor> getProveedores() {
 		return proveedores;
 	}
 
-	public void setProveedores(List<Proveedor> proveedores) {
+	public void setProveedores(List<Provedor> proveedores) {
 		this.proveedores = proveedores;
 	}
 

@@ -5,11 +5,11 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "proveedor")
-public class Proveedor {
+@Table(name = "provedor")
+public class Provedor {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id_proveedor")
+	@Column(name = "id_provedor")
 	private Integer id;
 
 	@Column(name = "nombre", nullable = false, length = 100)
@@ -25,24 +25,24 @@ public class Proveedor {
 	@JoinColumn(name = "id_pais", nullable = false)
 	private Pais pais;
 
-	@OneToMany(mappedBy = "proveedor")
+	@OneToMany(mappedBy = "provedor")
 	private List<Producto> productos;
 
-	@OneToMany(mappedBy = "proveedor")
-	private List<DetallePedidoProveedor> detallesPedidoProveedor;
+	@OneToMany(mappedBy = "provedor")
+	private List<DetallePedidoProvedor> detallesPedidoProvedor;
 
-	public Proveedor(Integer id, String nombre, String codPostal, String descripcion, Pais pais,
-			List<Producto> productos, List<DetallePedidoProveedor> detallesPedidoProveedor) {
+	public Provedor(Integer id, String nombre, String codPostal, String descripcion, Pais pais,
+					List<Producto> productos, List<DetallePedidoProvedor> detallesPedidoProvedor) {
 		this.id = id;
 		this.nombre = nombre;
 		this.codPostal = codPostal;
 		this.descripcion = descripcion;
 		this.pais = pais;
 		this.productos = productos;
-		this.detallesPedidoProveedor = detallesPedidoProveedor;
+		this.detallesPedidoProvedor = detallesPedidoProvedor;
 	}
 
-	public Proveedor() {	}
+	public Provedor() {	}
 
 	public List<Producto> getProductos() {
 		return productos;
@@ -52,12 +52,12 @@ public class Proveedor {
 		this.productos = productos;
 	}
 
-	public List<DetallePedidoProveedor> getDetallesPedidoProveedor() {
-		return detallesPedidoProveedor;
+	public List<DetallePedidoProvedor> getDetallesPedidoProveedor() {
+		return detallesPedidoProvedor;
 	}
 
-	public void setDetallesPedidoProveedor(List<DetallePedidoProveedor> detallesPedidoProveedor) {
-		this.detallesPedidoProveedor = detallesPedidoProveedor;
+	public void setDetallesPedidoProveedor(List<DetallePedidoProvedor> detallesPedidoProveedor) {
+		this.detallesPedidoProvedor = detallesPedidoProveedor;
 	}
 
 	public Integer getId() {
@@ -102,7 +102,7 @@ public class Proveedor {
 
 	@Override
 	public String toString() {
-		return "Proveedor [id=" + id + ", nombre=" + nombre + ", codPostal=" + codPostal + ", descripcion="
+		return "Provedor [id=" + id + ", nombre=" + nombre + ", codPostal=" + codPostal + ", descripcion="
 				+ descripcion + "]";
 	}
 
