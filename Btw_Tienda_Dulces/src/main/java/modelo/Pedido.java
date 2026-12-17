@@ -1,5 +1,6 @@
 package modelo;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import jakarta.persistence.*;
@@ -20,8 +21,8 @@ public class Pedido {
     @Column(name = "fecha", nullable = false)
     private LocalDateTime fecha;
 
-    @Column(name = "total", nullable = false, precision = 10, scale = 2)
-    private Double total;
+	@Column(name = "total", nullable = false, precision = 10, scale = 2)
+	private BigDecimal total;
 
     @Column(name = "estado", nullable = false, length = 40)
     private String estado;
@@ -41,8 +42,9 @@ public class Pedido {
     @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<DetallePedidoTienda> detalles;
 
-	public Pedido(Integer id, Usuario usuario, LocalDateTime fecha, Double total, String estado, String metodoPago,
-			String estadoPago, LocalDateTime fechaPago, String observaciones, List<DetallePedidoTienda> detalles) {
+	public Pedido(Integer id, Usuario usuario, Direccion direccionEnvio, LocalDateTime fecha, BigDecimal total,
+			String estado, String metodoPago, String estadoPago, LocalDateTime fechaPago, String observaciones) {
+		super();
 		this.id = id;
 		this.usuario = usuario;
 		this.fecha = fecha;
@@ -52,10 +54,12 @@ public class Pedido {
 		this.estadoPago = estadoPago;
 		this.fechaPago = fechaPago;
 		this.observaciones = observaciones;
-		this.detalles = detalles;
 	}
 
-	public Pedido() {	}
+	public Pedido() {
+		super();
+
+	}
 
 	public Integer getId() {
 		return id;
@@ -81,11 +85,11 @@ public class Pedido {
 		this.fecha = fecha;
 	}
 
-	public Double getTotal() {
+	public BigDecimal getTotal() {
 		return total;
 	}
 
-	public void setTotal(Double total) {
+	public void setTotal(BigDecimal total) {
 		this.total = total;
 	}
 
@@ -129,19 +133,11 @@ public class Pedido {
 		this.observaciones = observaciones;
 	}
 
-	public List<DetallePedidoTienda> getDetalles() {
-		return detalles;
-	}
-
-	public void setDetalles(List<DetallePedidoTienda> detalles) {
-		this.detalles = detalles;
-	}
-
 	@Override
 	public String toString() {
-		return "Pedido [id=" + id + ", fecha=" + fecha + ", total=" + total + ", estado=" + estado
-				+ ", metodoPago=" + metodoPago + ", estadoPago=" + estadoPago + ", fechaPago=" + fechaPago
-				+ ", observaciones=" + observaciones + "]";
+		return "Pedido [id=" + id + ", fecha=" + fecha + ", total=" + total + ", estado=" + estado + ", metodoPago="
+				+ metodoPago + ", estadoPago=" + estadoPago + ", fechaPago=" + fechaPago + ", observaciones="
+				+ observaciones + "]";
 	}
 
 }
