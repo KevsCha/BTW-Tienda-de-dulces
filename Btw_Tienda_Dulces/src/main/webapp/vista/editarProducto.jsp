@@ -31,7 +31,7 @@
         <form method="post" action="productoServlet">
             <!-- Si estás editando, aquí iría el id oculto del producto -->
             <input type="hidden" name="action" value="update">
-            <input type="hidden" name="id" value="1">
+            <input type="hidden" name="id" value="<%=productoAntiguo.getId()%>">
 
             <section>
                 <h2>Datos del producto</h2>
@@ -84,11 +84,11 @@
                     <!-- Traer datos de pais mediante un select de provedores-->
                     <div class="form-group">
                         <label for="proveedorId">Proveedor *</label>
-                        <select id="proveedorId" name="proveedorId" class="form-select" required>
-                            <option value="<%=productoAntiguo.getProveedor().getId()%>" selected><%=productoAntiguo.getProveedor().getNombre()%></option>
+                        <select id="proveedorId" name="provedorId" class="form-select" required>
+                            <option value="<%=productoAntiguo.getProvedor().getId()%>" selected><%=productoAntiguo.getProvedor().getNombre()%></option>
                             <%
                                 for (Provedor provedor : listaProvedores){
-                                    if(!Objects.equals(provedor.getId(),productoAntiguo.getProveedor().getId())){
+                                    if(!Objects.equals(provedor.getId(),productoAntiguo.getProvedor().getId())){
                             %>
                             <option value="<%=provedor.getId()%>"><%=provedor.getNombre()%></option>
                             <%
