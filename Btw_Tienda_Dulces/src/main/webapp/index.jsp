@@ -9,5 +9,7 @@
 <body>
 	<h1>HOLA !</h1>
 	<a href="vista/PerfilUsuario.jsp">Enlace para probar perfil usuario</a>
+	<br>
+	<a href="vista/panelAdmin.jsp">Enlace para probar panel Admin</a>
 </body>
 </html>
