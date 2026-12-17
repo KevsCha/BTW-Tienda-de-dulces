@@ -42,10 +42,10 @@
             <td><span><%=p.getActivo()%></span></td>
             <td>
                 <div>
-                    <a href="productoServlet?action=update&id=<%=p.getId()%>" class="action-link action-link--edit">Editar</a>
+                    <a href="${pageContext.request.contextPath}/productoServlet?action=prepare_data&id=<%=p.getId()%>" class="action-link action-link--edit">Editar</a>
                     <form method="post" action="${pageContext.request.contextPath}/productoServlet"
                           onsubmit="return confirm('¿Eliminar este producto?');">
-                        <input type="hidden" name="accion" value="delete">
+                        <input type="hidden" name="action" value="delete">
                         <input type="hidden" name="id" value="<%=p.getId()%>">
                         <button type="submit" class="action-link action-link--delete">Eliminar</button>
                     </form>
