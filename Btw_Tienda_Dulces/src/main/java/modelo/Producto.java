@@ -150,11 +150,11 @@ public class Producto {
 		this.categoria = categoria;
 	}
 
-	public Provedor getProveedor() {
+	public Provedor getProvedor() {
 		return provedor;
 	}
 
-	public void setProveedor(Provedor provedor) {
+	public void setProvedor(Provedor provedor) {
 		this.provedor = provedor;
 	}
 
