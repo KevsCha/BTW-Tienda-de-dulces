@@ -50,11 +50,11 @@
 	</header>
 	
 	<%
-	Usuario usuario = (Usuario) request.getAttribute("usuario");
-	String nombre = (usuario != null && usuario.getNombre() != null) ? usuario.getNombre() : "Usuario";
-	String apellidos = (usuario != null && usuario.getApellidos() != null) ? usuario.getApellidos() : "";
-	String email = (usuario != null && usuario.getEmail() != null) ? usuario.getEmail() : "example.btw@bitetheway.com";
-	String telefono = (usuario != null && usuario.getTelefono() != null) ? usuario.getTelefono() : "Introduce tu número"; // Falta actualizar la clase modelo.Usuario con la nueva bbdd
+		Usuario usuario = (Usuario) request.getAttribute("usuario");
+		String nombre = (usuario != null && usuario.getNombre() != null) ? usuario.getNombre() : "Usuario";
+		String apellidos = (usuario != null && usuario.getApellidos() != null) ? usuario.getApellidos() : "";
+		String email = (usuario != null && usuario.getEmail() != null) ? usuario.getEmail() : "example.btw@bitetheway.com";
+		// String telefono = (usuario != null && usuario.getTelefono() != null) ? usuario.getTelefono() : "Introduce tu número"; // Falta actualizar la clase modelo.Usuario con la nueva bbdd
 	%>
 
 	<main>
@@ -81,7 +81,7 @@
 
 					<div class="campo_grupo">
 						<label for="telefono">Teléfono (opcional)</label>
-						<input type="tel" id="telefono" name="telefono"	placeholder=<%=telefono%>>
+						<input type="tel" id="telefono" name="telefono"	placeholder="Número de telefono">
 					</div>
 				</div>
 
@@ -97,7 +97,7 @@
 					<div class="card subcard bloque_fila">
 						<div class="bloque_texto">
 							<h4>Métodos de pago</h4>
-							<p class="metodo_resumen">Tarjeta de ejemplo · •••• 4242</p>
+							<p class="metodo_resumen">Tarjeta de ejemplo · ••••4242</p>
 							<p>Antes de añadir o eliminar un método, te pediremos verificar tu identidad.</p>
 						</div>
 						<a href="#" class="boton_outline">Gestionar métodos</a>
