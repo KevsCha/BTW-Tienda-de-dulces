@@ -14,7 +14,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "detalle_pedido_provedor")
-public class DetallePedidoProveedor {
+public class DetallePedidoProvedor {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,7 +27,7 @@ public class DetallePedidoProveedor {
 
 	@ManyToOne
 	@JoinColumn(name = "id_provedor")
-	private Proveedor proveedor;
+	private Provedor provedor;
 
 	@Column(name = "cantidad", nullable = false)
 	private Integer cantidad;
@@ -37,18 +37,18 @@ public class DetallePedidoProveedor {
 
 	private LocalDateTime fecha;
 
-	public DetallePedidoProveedor(Integer id, Producto producto, Proveedor proveedor, Integer cantidad,
-			BigDecimal precioUnitario, LocalDateTime fecha) {
+	public DetallePedidoProvedor(Integer id, Producto producto, Provedor provedor, Integer cantidad,
+								 BigDecimal precioUnitario, LocalDateTime fecha) {
 		super();
 		this.id = id;
 		this.producto = producto;
-		this.proveedor = proveedor;
+		this.provedor = provedor;
 		this.cantidad = cantidad;
 		this.precioUnitario = precioUnitario;
 		this.fecha = fecha;
 	}
 
-	public DetallePedidoProveedor() {
+	public DetallePedidoProvedor() {
 		super();
 
 	}
@@ -69,12 +69,12 @@ public class DetallePedidoProveedor {
 		this.producto = producto;
 	}
 
-	public Proveedor getProveedor() {
-		return proveedor;
+	public Provedor getProveedor() {
+		return provedor;
 	}
 
-	public void setProveedor(Proveedor proveedor) {
-		this.proveedor = proveedor;
+	public void setProveedor(Provedor provedor) {
+		this.provedor = provedor;
 	}
 
 	public Integer getCantidad() {

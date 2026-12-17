@@ -42,7 +42,7 @@ public class Producto {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_provedor")
-    private Proveedor proveedor;
+    private Provedor provedor;
 
     @ManyToMany
     @JoinTable(
@@ -56,10 +56,10 @@ public class Producto {
     private List<DetallePedidoTienda> detallesTienda;
 
     @OneToMany(mappedBy = "producto")
-    private List<DetallePedidoProveedor> detallesProveedor;
+    private List<DetallePedidoProvedor> detallesProveedor;
 
 	public Producto(Integer id, String nombre, String descripcion, BigDecimal precioUnitario, Integer stock,
-			String alergenos, Boolean activo, Pais pais, Categoria categoria, Proveedor proveedor) {
+			String alergenos, Boolean activo, Pais pais, Categoria categoria, Provedor provedor) {
 		super();
 		this.id = id;
 		this.nombre = nombre;
@@ -70,7 +70,7 @@ public class Producto {
 		this.activo = activo;
 		this.pais = pais;
 		this.categoria = categoria;
-		this.proveedor = proveedor;
+		this.provedor = provedor;
 	}
 
 	public Producto() {
@@ -150,19 +150,19 @@ public class Producto {
 		this.categoria = categoria;
 	}
 
-	public Proveedor getProveedor() {
-		return proveedor;
+	public Provedor getProveedor() {
+		return provedor;
 	}
 
-	public void setProveedor(Proveedor proveedor) {
-		this.proveedor = proveedor;
+	public void setProveedor(Provedor provedor) {
+		this.provedor = provedor;
 	}
 
 	@Override
 	public String toString() {
 		return "Producto [id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", precioUnitario="
 				+ precioUnitario + ", stock=" + stock + ", alergenos=" + alergenos + ", activo=" + activo + ", pais="
-				+ pais + ", categoria=" + categoria + ", proveedor=" + proveedor + "]";
+				+ pais + ", categoria=" + categoria + ", proveedor=" + provedor + "]";
 	}
 
 }

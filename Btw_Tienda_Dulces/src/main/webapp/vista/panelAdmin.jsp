@@ -66,15 +66,19 @@
       </div>
     </form>
   <!-- form para eliminar datos MOSTRAR -->
-    <form id="formMostrarUsuarios" action="${pageContext.request.contextPath}/panelAdmin" method="post">
-      <input type="hidden" name="accion" value="mostrarTodosUsuarios" />
+    <form id="formMostrarUsuarios" action="${pageContext.request.contextPath}/productoServlet" method="post">
+      <input type="hidden" name="action" value="mostrar" />
 
       <div>
         <button type="submit">Mostrar todos los usuarios</button>
       </div>
     </form>
   <!-- form para subir datos UPDATE -->
-  <!-- form para subir datos DELETE -->
+  <form action="formActualizarDatos">
 
+  </form>
+  <!-- form para subir datos DELETE -->
+  <br>
+  <a href="./mostraProductos.jsp">Productos</a>
   </body>
 </html>
