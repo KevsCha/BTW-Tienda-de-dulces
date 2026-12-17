@@ -2,11 +2,15 @@ package controlador;
 
 import java.io.IOException;
 
+import DAO.UsuarioDAO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+import modelo.Usuario;
+import utils.HashUtil;
 
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
@@ -30,7 +34,24 @@ public class LoginServlet extends HttpServlet {
 			return;
 		}
 
-		req.getRequestDispatcher("/vista/login.jsp").forward(req, resp);
+		UsuarioDAO dao = new UsuarioDAO();
+		Usuario usuario = dao.buscarPorEmail(email.trim());
+
+		boolean correcto = false;
+		if (usuario != null && usuario.getPassword() != null && usuario.getPassword().contains(":")) {
+			String[] partes = usuario.getPassword().split(":", 2); // [salt, hash]
+			correcto = HashUtil.verificarPassword(password, partes[0], partes[1]);
+		}
+
+		if (!correcto) {
+			req.setAttribute("error", "El email o la contraseña no son correctos.");
+			req.getRequestDispatcher("/vista/login.jsp").forward(req, resp);
+			return;
+		}
+
+		HttpSession session = req.getSession();
+		session.setAttribute("usuario", usuario);
+		resp.sendRedirect(req.getContextPath() + "/index.jsp");
 	}
 
 }

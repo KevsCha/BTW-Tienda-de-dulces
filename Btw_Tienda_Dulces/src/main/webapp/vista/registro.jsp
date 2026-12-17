@@ -12,7 +12,7 @@
 	<!-- aquí irá el header -->
 	<div class = "crear-cuenta">
 			<h1>Crear cuenta</h1>
-		 <form action="crear-cuenta" method="post">
+		<form action="${pageContext.request.contextPath}/registro" method="post">
 			<div class = "nombre">
 				<label for="nombre">Nombre</label>
 				<input type="text" id ="nombre" name = "nombre" required>
@@ -29,12 +29,14 @@
 				<label for="password">Contraseña</label>
 				<input type="password" id ="password" name="password" required>
 			</div>
-			<!-- mensaje de error -->
+			<% if (request.getAttribute("error") != null) { %>
+			    <p class="error"><%= request.getAttribute("error") %></p>
+			<% } %>
 			<button type="submit">Crear cuenta</button>
 		</form>
 		
 			<div class="iniciar-sesion">
-				<p>Ya tienes cuenta? <a href="login.jsp">Iniciar sesión</a></p>
+				<p>Ya tienes cuenta? <a href="${pageContext.request.contextPath}/login">Iniciar sesión</a></p>
 			</div>
 
 		</div>
