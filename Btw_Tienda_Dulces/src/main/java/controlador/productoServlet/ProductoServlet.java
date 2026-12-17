@@ -42,6 +42,8 @@ public class ProductoServlet extends HttpServlet {
                 break;
             case "update":
                 //Recibir un id para buscarlo
+                System.out.println("entre para actualizar");
+
                 String idParam = request.getParameter("id");
                 id = Integer.parseInt(idParam);
                 //Armar el producto

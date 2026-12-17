@@ -50,6 +50,7 @@ public class Usuario {
 		this.email = email;
 		this.password = password;
 		this.rol = rol;
+
 		this.fechaRegistro = fechaRegistro;
 		this.pais = pais;
 		this.datosBancarios = datosBancarios;
