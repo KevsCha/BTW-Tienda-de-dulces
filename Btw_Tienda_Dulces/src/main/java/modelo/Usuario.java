@@ -120,7 +120,7 @@ public class Usuario {
 
 	public void setDatosBancarios(DatosBancarios datosBancarios) {
 		this.datosBancarios = datosBancarios;
-	}
+		}
 
 	public Pais getPais() {
 		return pais;
